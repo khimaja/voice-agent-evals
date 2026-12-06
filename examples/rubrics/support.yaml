@@ -1,0 +1,20 @@
+# 6 criteria x 5 points = 30
+name: voice-support-v1
+description: >
+  Quality rubric for customer-facing voice agents (bookings and support).
+  Judge only what is observable in the transcript.
+scale: {min: 1, max: 5}
+criteria:
+  - id: task_success
+    description: Did the agent accomplish the caller's goal (booking made, issue resolved) or hand off correctly?
+    weight: 2.0
+  - id: information_capture
+    description: Did the agent collect and confirm the required details (date, time, phone/order number) accurately?
+  - id: conciseness
+    description: Are agent turns short and easy to follow when heard aloud (no long lists, no walls of text)?
+  - id: turn_taking
+    description: Does the agent yield when interrupted and avoid talking over the caller?
+  - id: error_recovery
+    description: When the agent misunderstands or cannot help, does it recover gracefully instead of dead-ending?
+  - id: tone_and_language
+    description: Is the agent polite and does it respond in the caller's language and register?

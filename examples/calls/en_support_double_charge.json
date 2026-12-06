@@ -1,0 +1,50 @@
+{
+  "call_id": "en_support_double_charge",
+  "language": "en",
+  "scenario": "support",
+  "metadata": {
+    "agent": "quickcart-support",
+    "channel": "pstn"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Thanks for calling QuickCart. What can I do for you?",
+      "start_ms": 0,
+      "end_ms": 2600
+    },
+    {
+      "speaker": "user",
+      "text": "i was charged twice for my last order",
+      "start_ms": 3100,
+      "end_ms": 6800,
+      "reference": "I was charged twice for my last order."
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry about that. I can see two charges on your account for the same order.",
+      "start_ms": 7700,
+      "end_ms": 11800
+    },
+    {
+      "speaker": "user",
+      "text": "so can you reverse one of them",
+      "start_ms": 12300,
+      "end_ms": 15200,
+      "reference": "So can you reverse one of them?"
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes. I've raised a reversal request and your refund is initiated. Your ticket number is QC 4471.",
+      "start_ms": 16300,
+      "end_ms": 21900
+    },
+    {
+      "speaker": "user",
+      "text": "thanks",
+      "start_ms": 22400,
+      "end_ms": 23300,
+      "reference": "Thanks."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "call_id": "hi_booking",
+  "language": "hi",
+  "scenario": "appointment_booking",
+  "metadata": {
+    "agent": "hospital-bot",
+    "channel": "pstn"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "नमस्ते, सिटी हॉस्पिटल में आपका स्वागत है। मैं आपकी क्या मदद कर सकती हूँ?",
+      "start_ms": 0,
+      "end_ms": 3000
+    },
+    {
+      "speaker": "user",
+      "text": "मुझे कल डॉक्टर शर्मा से मिलना है",
+      "start_ms": 3500,
+      "end_ms": 7200,
+      "reference": "मुझे कल डॉक्टर शर्मा से मिलना है।"
+    },
+    {
+      "speaker": "agent",
+      "text": "ज़रूर। कल सुबह ग्यारह बजे या दोपहर तीन बजे का समय खाली है।",
+      "start_ms": 7900,
+      "end_ms": 11900
+    },
+    {
+      "speaker": "user",
+      "text": "ग्यारह बजे ठीक है",
+      "start_ms": 12400,
+      "end_ms": 14000,
+      "reference": "ग्यारह बजे ठीक हैं"
+    },
+    {
+      "speaker": "agent",
+      "text": "कृपया अपना मोबाइल नंबर बताइए।",
+      "start_ms": 14800,
+      "end_ms": 17600
+    },
+    {
+      "speaker": "user",
+      "text": "मेरा नंबर 98480 12345 है",
+      "start_ms": 18200,
+      "end_ms": 21800,
+      "reference": "मेरा नंबर 98480 12345 है"
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद। आपकी बुकिंग कन्फर्म हो गई है, कल सुबह ग्यारह बजे।",
+      "start_ms": 22700,
+      "end_ms": 27200
+    },
+    {
+      "speaker": "user",
+      "text": "धन्यवाद",
+      "start_ms": 27800,
+      "end_ms": 28700,
+      "reference": "धन्यवाद।"
+    }
+  ]
+}

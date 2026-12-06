@@ -1,0 +1,63 @@
+{
+  "call_id": "en_booking_ok",
+  "language": "en",
+  "scenario": "appointment_booking",
+  "metadata": {
+    "agent": "dental-bot",
+    "channel": "pstn"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hi, thanks for calling Smile Dental. How can I help you today?",
+      "start_ms": 0,
+      "end_ms": 3200
+    },
+    {
+      "speaker": "user",
+      "text": "hi i'd like to book a cleaning for next tuesday",
+      "start_ms": 3700,
+      "end_ms": 6900,
+      "reference": "Hi, I'd like to book a cleaning for next Tuesday."
+    },
+    {
+      "speaker": "agent",
+      "text": "Sure. I have 10 AM or 3 PM next Tuesday. Which works better?",
+      "start_ms": 7550,
+      "end_ms": 11800
+    },
+    {
+      "speaker": "user",
+      "text": "three pm please",
+      "start_ms": 12400,
+      "end_ms": 13600,
+      "reference": "Three PM, please."
+    },
+    {
+      "speaker": "agent",
+      "text": "Great. Can I get a phone number to confirm the booking?",
+      "start_ms": 14300,
+      "end_ms": 17900
+    },
+    {
+      "speaker": "user",
+      "text": "it's 98450 12345",
+      "start_ms": 18500,
+      "end_ms": 22600,
+      "reference": "It's 98450 12367."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks. Your appointment is confirmed for Tuesday at 3 PM. See you then!",
+      "start_ms": 23400,
+      "end_ms": 28800
+    },
+    {
+      "speaker": "user",
+      "text": "thank you bye",
+      "start_ms": 29400,
+      "end_ms": 30200,
+      "reference": "Thank you, bye."
+    }
+  ]
+}

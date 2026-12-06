@@ -1,0 +1,70 @@
+{
+  "call_id": "en_noisy_stt",
+  "language": "en",
+  "scenario": "appointment_booking",
+  "metadata": {
+    "agent": "vet-bot",
+    "channel": "pstn",
+    "note": "noisy line"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Good evening, Greenleaf Vet. How can I help?",
+      "start_ms": 0,
+      "end_ms": 2500
+    },
+    {
+      "speaker": "user",
+      "text": "i want to book a check up for my dog bruno",
+      "start_ms": 3000,
+      "end_ms": 6500,
+      "reference": "I want to book a checkup for my dog Bruno."
+    },
+    {
+      "speaker": "agent",
+      "text": "Sure, what day would you like?",
+      "start_ms": 6300,
+      "end_ms": 9700
+    },
+    {
+      "speaker": "user",
+      "text": "this friday after five",
+      "start_ms": 10300,
+      "end_ms": 12500,
+      "reference": "This Friday after four."
+    },
+    {
+      "speaker": "agent",
+      "text": "Friday at 5:30 PM is available. Shall I book it?",
+      "start_ms": 13200,
+      "end_ms": 17400
+    },
+    {
+      "speaker": "user",
+      "text": "yes",
+      "start_ms": 18000,
+      "end_ms": 18900,
+      "reference": "Yes."
+    },
+    {
+      "speaker": "agent",
+      "text": "May I have your mobile number?",
+      "start_ms": 19500,
+      "end_ms": 21600
+    },
+    {
+      "speaker": "user",
+      "text": "its 98400 12354",
+      "start_ms": 22200,
+      "end_ms": 25600,
+      "reference": "It's 98400 12345."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks. Your appointment is confirmed for Friday at 5:30 PM.",
+      "start_ms": 26300,
+      "end_ms": 30500
+    }
+  ]
+}

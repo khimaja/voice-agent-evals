@@ -1,0 +1,64 @@
+{
+  "call_id": "te_support_refund",
+  "language": "te",
+  "scenario": "support",
+  "metadata": {
+    "agent": "quickcart-support",
+    "channel": "pstn"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "నమస్కారం, క్విక్‌కార్ట్ సపోర్ట్‌కి స్వాగతం. నేను మీకు ఎలా సహాయం చేయగలను?",
+      "start_ms": 0,
+      "end_ms": 3300
+    },
+    {
+      "speaker": "user",
+      "text": "నా ఆర్డర్ ఇంకా రాలేదు",
+      "start_ms": 3800,
+      "end_ms": 6600,
+      "reference": "నా ఆర్డర్‌ ఇంకా రాలేదు."
+    },
+    {
+      "speaker": "agent",
+      "text": "క్షమించండి. దయచేసి మీ ఆర్డర్ నంబర్ చెప్పండి.",
+      "start_ms": 7400,
+      "end_ms": 10900
+    },
+    {
+      "speaker": "user",
+      "text": "ఆర్డర్ నంబర్ 45712",
+      "start_ms": 11500,
+      "end_ms": 14000,
+      "reference": "ఆర్డర్ నంబర్ 45721"
+    },
+    {
+      "speaker": "agent",
+      "text": "ధన్యవాదాలు. ఆర్డర్ 45712 ఆలస్యమైంది. మీకు",
+      "start_ms": 14900,
+      "end_ms": 18400,
+      "interrupted": true
+    },
+    {
+      "speaker": "user",
+      "text": "రీఫండ్ కావాలి",
+      "start_ms": 17300,
+      "end_ms": 19000,
+      "reference": "నాకు రీఫండ్ కావాలి"
+    },
+    {
+      "speaker": "agent",
+      "text": "సరే. మీ రీఫండ్ ప్రారంభించాము, మూడు రోజుల్లో మీ ఖాతాలో జమ అవుతుంది.",
+      "start_ms": 19700,
+      "end_ms": 25600
+    },
+    {
+      "speaker": "user",
+      "text": "సరే ధన్యవాదాలు",
+      "start_ms": 26200,
+      "end_ms": 27300,
+      "reference": "సరే, ధన్యవాదాలు."
+    }
+  ]
+}

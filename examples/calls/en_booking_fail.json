@@ -1,0 +1,56 @@
+{
+  "call_id": "en_booking_fail",
+  "language": "en",
+  "scenario": "appointment_booking",
+  "metadata": {
+    "agent": "physio-bot",
+    "channel": "pstn"
+  },
+  "turns": [
+    {
+      "speaker": "agent",
+      "text": "Hi, you've reached City Physio. How can I help?",
+      "start_ms": 0,
+      "end_ms": 3100
+    },
+    {
+      "speaker": "user",
+      "text": "can i book a session for saturday morning",
+      "start_ms": 3600,
+      "end_ms": 6400,
+      "reference": "Can I book a session for Saturday morning?"
+    },
+    {
+      "speaker": "agent",
+      "text": "Let me check our availability for Saturday. We have several therapists available, including",
+      "start_ms": 7100,
+      "end_ms": 11000
+    },
+    {
+      "speaker": "user",
+      "text": "just the earliest slot",
+      "start_ms": 9200,
+      "end_ms": 10400,
+      "reference": "Just the earliest slot."
+    },
+    {
+      "speaker": "agent",
+      "text": "Sorry, could you repeat that?",
+      "start_ms": 15600,
+      "end_ms": 18200
+    },
+    {
+      "speaker": "user",
+      "text": "the earliest slot on saturday",
+      "start_ms": 18800,
+      "end_ms": 21300,
+      "reference": "The earliest slot on Saturday."
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm not able to see Saturday slots right now. Please call back later.",
+      "start_ms": 22100,
+      "end_ms": 26800
+    }
+  ]
+}

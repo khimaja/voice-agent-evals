@@ -1,0 +1,850 @@
+{
+  "tool": "voice-agent-evals 0.1.0",
+  "matched_calls": 3,
+  "unmatched": [],
+  "metrics": {
+    "latency_p50_ms": {
+      "A": 1700.0,
+      "B": 650.0,
+      "delta": -1050.0,
+      "better": "B"
+    },
+    "latency_p90_ms": {
+      "A": 3000.0,
+      "B": 700.0,
+      "delta": -2300.0,
+      "better": "B"
+    },
+    "latency_p95_ms": {
+      "A": 3400.0,
+      "B": 700.0,
+      "delta": -2700.0,
+      "better": "B"
+    },
+    "barge_in_handled_rate": {
+      "A": 0.0,
+      "B": 1.0,
+      "delta": 1.0,
+      "better": "B"
+    },
+    "long_silences": {
+      "A": 0,
+      "B": 0,
+      "delta": 0,
+      "better": null
+    },
+    "wer": {
+      "A": null,
+      "B": null,
+      "delta": null,
+      "better": null
+    },
+    "task_completion_rate": {
+      "A": 0.6667,
+      "B": 1.0,
+      "delta": 0.3333,
+      "better": "B"
+    },
+    "judge_weighted_pct": {
+      "A": 72.4,
+      "B": 61.9,
+      "delta": -10.5,
+      "better": "A"
+    }
+  },
+  "pairwise": {
+    "provider": "mock",
+    "tally": {
+      "A": 0,
+      "B": 1,
+      "tie": 2
+    },
+    "calls": [
+      {
+        "call_id": "ab_001",
+        "winner": "B",
+        "votes": [
+          "B",
+          "B"
+        ]
+      },
+      {
+        "call_id": "ab_002",
+        "winner": "tie",
+        "votes": [
+          "A",
+          "tie"
+        ]
+      },
+      {
+        "call_id": "ab_003",
+        "winner": "tie",
+        "votes": [
+          "tie",
+          "B"
+        ]
+      }
+    ]
+  },
+  "run_a": {
+    "tool": "voice-agent-evals 0.1.0",
+    "config": {
+      "long_silence_ms": 3000,
+      "barge_in_ok_ms": 600
+    },
+    "summary": {
+      "n_calls": 3,
+      "languages": [
+        "en"
+      ],
+      "latency_ms": {
+        "n": 6,
+        "mean": 1866.7,
+        "p50": 1700.0,
+        "p90": 3000.0,
+        "p95": 3400.0,
+        "max": 3800.0
+      },
+      "agent_cut_ins": 0,
+      "barge_ins": 1,
+      "barge_in_handled": 0,
+      "barge_in_latency_ms": {
+        "n": 1,
+        "mean": 4000.0,
+        "p50": 4000.0,
+        "p90": 4000.0,
+        "p95": 4000.0,
+        "max": 4000.0
+      },
+      "mean_overlap_ratio": 0.0175,
+      "long_silences": 0,
+      "stt": {
+        "wer": {
+          "rate": null,
+          "errors": 0,
+          "ref_len": 0,
+          "S": 0,
+          "D": 0,
+          "I": 0
+        },
+        "cer": {
+          "rate": null,
+          "errors": 0,
+          "ref_len": 0,
+          "S": 0,
+          "D": 0,
+          "I": 0
+        },
+        "by_language": {}
+      },
+      "task_completion": {
+        "evaluated": 3,
+        "completed": 2,
+        "rate": 0.6667,
+        "by_rule": {
+          "booking_confirmed": 0.6667,
+          "no_dead_end": 0.6667,
+          "phone_captured": 0.6667
+        }
+      },
+      "judge": {
+        "provider": "mock",
+        "rubric": "voice-support-v1",
+        "n": 3,
+        "mean_total": 21.33,
+        "max_total": 30,
+        "mean_weighted_pct": 72.4,
+        "per_criterion": {
+          "task_success": 4.0,
+          "information_capture": 4.33,
+          "conciseness": 2.33,
+          "turn_taking": 3.33,
+          "error_recovery": 3.67,
+          "tone_and_language": 3.67
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "ab_001",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 19000,
+          "latencies_ms": [
+            1600,
+            1800
+          ],
+          "latency_ms": {
+            "n": 2,
+            "mean": 1700.0,
+            "p50": 1700.0,
+            "p90": 1780.0,
+            "p95": 1790.0,
+            "max": 1800.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 0,
+          "barge_in_latencies_ms": [],
+          "barge_in_handled": 0,
+          "overlap_ratio": 0.0,
+          "long_silences": 0,
+          "max_silence_ms": 1800
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": true,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": true,
+              "evidence": "booking is confirmed"
+            },
+            {
+              "rule": "phone_captured",
+              "passed": true,
+              "evidence": "9123456780"
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": true,
+              "evidence": null
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_001",
+          "scores": {
+            "task_success": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 1,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 3,
+              "rationale": "mock"
+            }
+          },
+          "total": 20,
+          "max_total": 30,
+          "weighted_pct": 71.4,
+          "attempts": 1
+        }
+      },
+      {
+        "call_id": "ab_002",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 22800,
+          "latencies_ms": [
+            900,
+            3800,
+            900
+          ],
+          "latency_ms": {
+            "n": 3,
+            "mean": 1866.7,
+            "p50": 900.0,
+            "p90": 3220.0,
+            "p95": 3510.0,
+            "max": 3800.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 1,
+          "barge_in_latencies_ms": [
+            4000
+          ],
+          "barge_in_handled": 0,
+          "overlap_ratio": 0.0526,
+          "long_silences": 0,
+          "max_silence_ms": 1000
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": true,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": true,
+              "evidence": "booking is confirmed"
+            },
+            {
+              "rule": "phone_captured",
+              "passed": true,
+              "evidence": "9988776655"
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": true,
+              "evidence": null
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_002",
+          "scores": {
+            "task_success": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 1,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 4,
+              "rationale": "mock"
+            }
+          },
+          "total": 21,
+          "max_total": 30,
+          "weighted_pct": 68.6,
+          "attempts": 1
+        }
+      },
+      {
+        "call_id": "ab_003",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 12900,
+          "latencies_ms": [
+            2200
+          ],
+          "latency_ms": {
+            "n": 1,
+            "mean": 2200.0,
+            "p50": 2200.0,
+            "p90": 2200.0,
+            "p95": 2200.0,
+            "max": 2200.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 0,
+          "barge_in_latencies_ms": [],
+          "barge_in_handled": 0,
+          "overlap_ratio": 0.0,
+          "long_silences": 0,
+          "max_silence_ms": 2200
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": false,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": false,
+              "evidence": null
+            },
+            {
+              "rule": "phone_captured",
+              "passed": false,
+              "evidence": null
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": false,
+              "evidence": "call back later"
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_003",
+          "scores": {
+            "task_success": {
+              "score": 4,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 2,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 4,
+              "rationale": "mock"
+            }
+          },
+          "total": 23,
+          "max_total": 30,
+          "weighted_pct": 77.1,
+          "attempts": 1
+        }
+      }
+    ]
+  },
+  "run_b": {
+    "tool": "voice-agent-evals 0.1.0",
+    "config": {
+      "long_silence_ms": 3000,
+      "barge_in_ok_ms": 600
+    },
+    "summary": {
+      "n_calls": 3,
+      "languages": [
+        "en"
+      ],
+      "latency_ms": {
+        "n": 7,
+        "mean": 650.0,
+        "p50": 650.0,
+        "p90": 700.0,
+        "p95": 700.0,
+        "max": 700.0
+      },
+      "agent_cut_ins": 0,
+      "barge_ins": 1,
+      "barge_in_handled": 1,
+      "barge_in_latency_ms": {
+        "n": 1,
+        "mean": 300.0,
+        "p50": 300.0,
+        "p90": 300.0,
+        "p95": 300.0,
+        "max": 300.0
+      },
+      "mean_overlap_ratio": 0.0052,
+      "long_silences": 0,
+      "stt": {
+        "wer": {
+          "rate": null,
+          "errors": 0,
+          "ref_len": 0,
+          "S": 0,
+          "D": 0,
+          "I": 0
+        },
+        "cer": {
+          "rate": null,
+          "errors": 0,
+          "ref_len": 0,
+          "S": 0,
+          "D": 0,
+          "I": 0
+        },
+        "by_language": {}
+      },
+      "task_completion": {
+        "evaluated": 3,
+        "completed": 3,
+        "rate": 1.0,
+        "by_rule": {
+          "booking_confirmed": 1.0,
+          "no_dead_end": 1.0,
+          "phone_captured": 1.0
+        }
+      },
+      "judge": {
+        "provider": "mock",
+        "rubric": "voice-support-v1",
+        "n": 3,
+        "mean_total": 19.67,
+        "max_total": 30,
+        "mean_weighted_pct": 61.9,
+        "per_criterion": {
+          "task_success": 2.0,
+          "information_capture": 3.0,
+          "conciseness": 5.0,
+          "turn_taking": 3.67,
+          "error_recovery": 3.0,
+          "tone_and_language": 3.0
+        }
+      }
+    },
+    "calls": [
+      {
+        "call_id": "ab_001",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 16950,
+          "latencies_ms": [
+            700,
+            650
+          ],
+          "latency_ms": {
+            "n": 2,
+            "mean": 675.0,
+            "p50": 675.0,
+            "p90": 695.0,
+            "p95": 697.5,
+            "max": 700.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 0,
+          "barge_in_latencies_ms": [],
+          "barge_in_handled": 0,
+          "overlap_ratio": 0.0,
+          "long_silences": 0,
+          "max_silence_ms": 700
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": true,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": true,
+              "evidence": "booking is confirmed"
+            },
+            {
+              "rule": "phone_captured",
+              "passed": true,
+              "evidence": "9123456780"
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": true,
+              "evidence": null
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_001",
+          "scores": {
+            "task_success": {
+              "score": 2,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 1,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 4,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 3,
+              "rationale": "mock"
+            }
+          },
+          "total": 18,
+          "max_total": 30,
+          "weighted_pct": 57.1,
+          "attempts": 1
+        }
+      },
+      {
+        "call_id": "ab_002",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 19300,
+          "latencies_ms": [
+            700,
+            600,
+            600
+          ],
+          "latency_ms": {
+            "n": 3,
+            "mean": 633.3,
+            "p50": 600.0,
+            "p90": 680.0,
+            "p95": 690.0,
+            "max": 700.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 1,
+          "barge_in_latencies_ms": [
+            300
+          ],
+          "barge_in_handled": 1,
+          "overlap_ratio": 0.0155,
+          "long_silences": 0,
+          "max_silence_ms": 700
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": true,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": true,
+              "evidence": "booking is confirmed"
+            },
+            {
+              "rule": "phone_captured",
+              "passed": true,
+              "evidence": "9988776655"
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": true,
+              "evidence": null
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_002",
+          "scores": {
+            "task_success": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 1,
+              "rationale": "mock"
+            }
+          },
+          "total": 22,
+          "max_total": 30,
+          "weighted_pct": 71.4,
+          "attempts": 1
+        }
+      },
+      {
+        "call_id": "ab_003",
+        "language": "en",
+        "scenario": "appointment_booking",
+        "timing": {
+          "duration_ms": 17000,
+          "latencies_ms": [
+            700,
+            600
+          ],
+          "latency_ms": {
+            "n": 2,
+            "mean": 650.0,
+            "p50": 650.0,
+            "p90": 690.0,
+            "p95": 695.0,
+            "max": 700.0
+          },
+          "agent_cut_ins": 0,
+          "barge_ins": 0,
+          "barge_in_latencies_ms": [],
+          "barge_in_handled": 0,
+          "overlap_ratio": 0.0,
+          "long_silences": 0,
+          "max_silence_ms": 700
+        },
+        "stt": {
+          "turns": 0,
+          "wer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          },
+          "cer": {
+            "rate": null,
+            "errors": 0,
+            "ref_len": 0,
+            "S": 0,
+            "D": 0,
+            "I": 0
+          }
+        },
+        "outcome": {
+          "completed": true,
+          "rules": [
+            {
+              "rule": "booking_confirmed",
+              "passed": true,
+              "evidence": "booking is confirmed"
+            },
+            {
+              "rule": "phone_captured",
+              "passed": true,
+              "evidence": "9001122334"
+            },
+            {
+              "rule": "no_dead_end",
+              "passed": true,
+              "evidence": null
+            }
+          ]
+        },
+        "judge": {
+          "call_id": "ab_003",
+          "scores": {
+            "task_success": {
+              "score": 1,
+              "rationale": "mock"
+            },
+            "information_capture": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "conciseness": {
+              "score": 5,
+              "rationale": "mock"
+            },
+            "turn_taking": {
+              "score": 3,
+              "rationale": "mock"
+            },
+            "error_recovery": {
+              "score": 2,
+              "rationale": "mock"
+            },
+            "tone_and_language": {
+              "score": 5,
+              "rationale": "mock"
+            }
+          },
+          "total": 19,
+          "max_total": 30,
+          "weighted_pct": 57.1,
+          "attempts": 1
+        }
+      }
+    ]
+  }
+}

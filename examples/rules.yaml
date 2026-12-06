@@ -1,0 +1,22 @@
+# Task-completion rules. A call is "completed" when every rule that applies to it passes.
+# patterns = case-insensitive regexes on the raw text; keywords = normalised substring match.
+rules:
+  - name: booking_confirmed
+    scenarios: [appointment_booking]
+    speaker: agent
+    patterns:
+      - '\b(booking|appointment) (is )?confirmed\b'
+      - 'बुकिंग कन्फर्म'
+  - name: phone_captured
+    scenarios: [appointment_booking]
+    speaker: user
+    patterns: ['(?:\d[\s-]?){9}\d']   # 10 digits, spaces/dashes allowed
+  - name: issue_resolved
+    scenarios: [support]
+    speaker: agent
+    patterns: ['refund (has been |is )?initiated', 'ticket number']
+    keywords: ['రీఫండ్ ప్రారంభించాము']
+  - name: no_dead_end
+    speaker: agent
+    negate: true   # passes only if the agent never says any of these
+    keywords: ["i don't know", "call back later", "not able to help"]

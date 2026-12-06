@@ -1,0 +1,13 @@
+# Scripted callers for `vae simulate`.
+scenarios:
+  - id: sim_booking_001
+    scenario: appointment_booking
+    user_turns:
+      - I'd like to book a cleaning next Tuesday
+      - 3 PM please
+      - my number is 98450 12345
+  - id: sim_booking_002
+    scenario: appointment_booking
+    user_turns:
+      - can I see a dentist tomorrow morning
+      - it's 99887 76655
